@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student-t VFI · Student's t based Uncertainty Loss for Frame Interpolation</title>
+  <meta name="description" content="Student’s t uncertainty loss for video frame interpolation. Watch the video, compare six scenes against ground truth and explore results from 12 benchmark settings.">
+  <meta name="theme-color" content="#fff9ee">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="benchmarks.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6M9 16h5"/></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="M3 18l6-5 4 3 4-6 5 7"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3q0 6 5 6M17 5h4q0 6-5 6M12 14v5M7 21h10"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10 4q-8 2-8 10a4.5 4.5 0 1 0 5-4q0-2 4-4zm11 0q-8 2-8 10a4.5 4.5 0 1 0 5-4q0-2 4-4z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9 6.8L17 12l-8 5.2z"/></symbol>
+  <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="frames" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></symbol>
+  <symbol id="curve" viewBox="0 0 24 24"><path d="M3 2v19h19M6 17Q10-3 14 8t7 5"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M8 10h4M10 8v4M15 15l6 6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+  <symbol id="sunfish" viewBox="0 0 56 32">
+    <g stroke="#193451" stroke-linejoin="round" stroke-width="2.6" fill="#ffcf56">
+      <path d="M13 16L2 6V26Z"/><ellipse cx="33" cy="16" rx="20" ry="12"/>
+      <path d="M23 9q5 7 0 14" stroke="#ec8b38" fill="none"/><circle cx="44" cy="14" r="2.6" fill="#193451"/>
+    </g><circle cx="45" cy="13" r="1.4" fill="white"/>
+  </symbol>
+</svg>
+<a href="#motivation" class="skip">Skip to motivation</a>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label="Student-t VFI home"><img src="assets/icon.svg" alt="">Student<span>-t</span> <b>VFI</b></a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="ic"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="nav" aria-label="Sections">
+      <a href="#motivation">Motivation</a><a href="#overview">Overview</a><a href="#compare">Visual comparisons</a><a href="#results">Results</a><a href="#ablation">Ablation</a><a href="#cite">Cite</a>
+      <a class="btn dark" href="files/paper.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#file"/></svg>Paper</a>
+    </nav>
+  </div>
+  <div class="progress"></div>
+</header>
+<main id="top">
+  <div class="hero">
+    <div class="sky" aria-hidden="true">
+      <svg class="cloud" viewBox="0 0 130 46"><path d="M12 42C-2 42 0 21 15 21C19 5 39 1 50 15C63-4 91 1 96 21Q122 14 126 36Q126 42 121 42Z" fill="#fff" stroke="#1c3650" stroke-width="2.6"/><path d="M30 32q8-5 18-2" stroke="#d8f1f1" stroke-width="3.5" fill="none"/></svg>
+      <svg class="cloud small" viewBox="0 0 130 46"><path d="M12 42C-2 42 0 21 15 21C19 5 39 1 50 15C63-4 91 1 96 21Q122 14 126 36Q126 42 121 42Z" fill="#fff" stroke="#1c3650" stroke-width="2.8"/></svg>
+      <svg class="birds" viewBox="0 0 90 36"><path d="M3 23q11-10 23 0q11-10 23 0M56 9q7-6 14 0q7-6 14 0" fill="none" stroke="#193451" stroke-linecap="round" stroke-width="2.6"/></svg>
+      <svg class="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="#f4bd4e" stroke-width="8" stroke-dasharray="3 24"/><circle cx="50" cy="50" r="27" stroke="#203955" stroke-width="2.5" fill="#ffdb7e"/><path d="M41 51Q50 62 59 51M42 43v1M58 43v1" fill="none" stroke="#203955" stroke-linecap="round" stroke-width="3.6"/></svg>
+      <svg class="surface" viewBox="0 0 1440 50" preserveAspectRatio="none"><path d="M-5 24Q126 0 248 24T492 24T736 24T980 24T1224 24T1468 24V56H-5Z" fill="#dbf2f6" stroke="#213a52" stroke-width="2.8" vector-effect="non-scaling-stroke"/><path d="M-5 32Q126 8 248 32T492 32T736 32T980 32T1224 32T1468 32" fill="none" stroke="#fff" stroke-width="3" opacity=".81"/></svg>
+    </div>
+    <div class="ocean">
+      <div class="rays" aria-hidden="true"></div>
+      <div class="bubbles" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <div class="utility"><span>Video Frame Interpolation</span><button id="motion" aria-pressed="false">Pause animations</button></div>
+            <img src="assets/wordmark.svg" class="wordmark" width="536" height="96" alt="Student-t VFI">
+            <h1>Student’s t based Uncertainty Loss<br> for Frame Interpolation</h1>
+            <p class="tagline">Balancing ordinary and extreme errors during training.</p>
+            <ul class="authors" aria-label="Authors">
+              <li>Zaoming Yan<sup>1</sup>,</li><li>Chunling Lou<sup>2</sup>,</li><li>Qizhou Chen<sup>2</sup>,</li>
+              <li>Junkang Zhang<sup>3</sup>,</li><li>Faming Fang<sup>2</sup>,</li><li>Bailin Yang<sup>1<i>†</i></sup></li>
+            </ul>
+            <ul class="affils" aria-label="Affiliations">
+              <li><sup>1</sup> Zhejiang GongShang University</li><li><sup>2</sup> East China Normal University</li>
+              <li><sup>3</sup> Nanjing University of Posts and Telecommunications</li>
+            </ul>
+            <p class="corresponding"><sup>†</sup> Corresponding author</p>
+            <div class="resources">
+              <a class="btn dark" href="files/paper.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#file"/></svg>Paper</a>
+              <a class="btn coral" href="https://drive.google.com/file/d/1swVJ4jAW1-WgLwHI-pd4sn9dKdKzskEl/view?usp=sharing" target="_blank" rel="noopener" aria-label="Public Results on Google Drive"><svg class="ic"><use href="#stack"/></svg>Public Results</a>
+              <a class="btn" href="#cite"><svg class="ic"><use href="#quote"/></svg>BibTeX</a>
+            </div>
+          </div>
+          <div class="director">
+            <svg class="fish f1" aria-hidden="true"><use href="#sunfish"/></svg><svg class="fish f2" aria-hidden="true"><use href="#sunfish"/></svg>
+            <div class="float"><span class="speech">One more frame!</span><img width="440" height="397" src="assets/director.svg" alt="An octopus director holding a filmstrip with an interpolated frame of a swimming fish."></div>
+          </div>
+        </div>
+        <ul class="stats" aria-label="Results at a glance">
+          <li><svg class="ic"><use href="#stack"/></svg><b>51,312</b>training triplets<small>Vimeo-90K</small></li>
+          <li><svg class="ic"><use href="#cup"/></svg><b>12 / 12</b>top PSNR scores<small>Tables I and II</small></li>
+          <li><svg class="ic"><use href="#picture"/></svg><b>37.26 <em>dB</em></b>Vimeo-90K<small>0.9813 SSIM</small></li>
+          <li><svg class="ic"><use href="#curve"/></svg><b>+1.85 <em>dB</em></b>SNU-FILM-L Extreme<small>vs. retrained RIFE</small></li>
+          <li><svg class="ic"><use href="#chip"/></svg><b>10.10 <em>M</em></b>parameters<small>with both heads</small></li>
+          <li><svg class="ic"><use href="#clock"/></svg><b>82.92 <em>ms</em></b>per 4K frame<small>RTX 4090 · batch 1</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <section id="motivation">
+    <div class="wrap">
+      <p class="kicker"><span>1</span> Motivation</p>
+      <h2>Why do extreme errors persist during training?</h2>
+      <p class="lead">Ordinary errors decrease in the blue patch during training, while extreme errors persist along the edge of the runner’s leg in the red patch. Occlusion can hide the details needed to reconstruct that edge.</p>
+      <figure class="card observation">
+        <button class="enlarge"><img src="assets/figures/intro.png" width="2120" height="1193" loading="lazy" alt="Figure 1. Ordinary errors decrease in the upper patch. Extreme errors persist along the leg in the lower patch. Open the full figure for plots of training and gradient behavior."></button>
+        <figcaption><b>Figure 1a–b.</b> Color intensity indicates error magnitude. The blue and red boxes locate the two patches in the reference frame.</figcaption>
+      </figure>
+      <div class="question">
+        <p>Under a squared loss, gradient magnitude grows linearly with error magnitude. As ordinary errors decrease, extreme errors can contribute disproportionately to optimization.</p>
+        <h3>How can we balance the contributions of ordinary and extreme errors during optimization?</h3>
+      </div>
+    </div>
+  </section>
+  <section id="overview" class="blue">
+    <div class="wrap">
+      <p class="kicker"><span>2</span> Overview</p>
+      <h2>Student’s <i>t</i> uncertainty loss for frame interpolation</h2>
+      <p class="lead">We model RGB errors with a Student’s <i>t</i> distribution. Scale θ and degrees of freedom ν determine where the gradient magnitude peaks. Beyond that peak, the gradient decreases, limiting the influence of extreme errors while preserving useful learning signals from ordinary errors.</p>
+      <div class="card film" id="film" role="region" aria-labelledby="film-title">
+        <div class="screen">
+          <div class="player">
+            <video playsinline controls preload="none" width="1920" height="1080" poster="assets/overview-poster.jpg"
+              src="intro-demo/outputs/Student_t_Overview.mp4" aria-label="Student-t VFI overview with English captions"></video>
+            <button class="play-film" aria-label="Play the overview video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+          </div>
+          <p id="translation" lang="en"></p>
+        </div>
+        <div class="chapter-panel">
+          <h3 id="film-title"><svg class="ic"><use href="#play"/></svg>Video overview</h3>
+          <p>1 min 12 sec · English captions</p>
+          <div class="chapters" role="group" aria-label="Jump to a chapter">
+            <button data-time="0" aria-pressed="true"><span>0:00</span>Predicting a missing frame</button>
+            <button data-time="4.8" aria-pressed="false"><span>0:05</span>Ordinary and extreme errors</button>
+            <button data-time="16.2" aria-pressed="false"><span>0:16</span>From pixels to distributions</button>
+            <button data-time="26.4" aria-pressed="false"><span>0:26</span>From density to gradient</button>
+            <button data-time="42" aria-pressed="false"><span>0:42</span>Learning the parameters</button>
+            <button data-time="52.8" aria-pressed="false"><span>0:53</span>Skateboard comparison</button>
+            <button data-time="61.8" aria-pressed="false"><span>1:02</span>Benchmark results</button>
+          </div>
+        </div>
+      </div>
+      <figure class="card" id="method">
+        <button class="enlarge"><img src="assets/figures/method.png" loading="lazy" width="2120" height="1053" alt="Figure 2. RIFE predicts the middle frame. Student heads estimate scale and degrees of freedom, supervised by the statistical teacher."></button>
+        <figcaption><b>Figure 2.</b> The dashed connection stops gradients from flowing through the teacher’s fit. Only the two input frames are required at inference.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><h3>Synthesize a frame</h3><p>RIFE estimates motion from coarse to fine, then warps and refines the inputs to synthesize the frame at <i>t</i> = 0.5.</p></li>
+        <li><h3>Fit local errors</h3><p>The teacher fits a Student’s <i>t</i> distribution to RGB errors. Scale θ describes their spread. Smaller degrees of freedom ν indicate heavier tails.</p></li>
+        <li><h3>Distill the estimates</h3><p>Two prediction heads learn to match the teacher’s scale and degrees of freedom in log space. The Student’s <i>t</i> loss uses these predictions to weight each pixel’s contribution.</p></li>
+      </ol>
+      <details class="more"><summary>Read the abstract</summary><p>Video frame interpolation (VFI) aims to synthesize intermediate frames to increase video frame rates and improve temporal smoothness, but remains challenging under complex motion and occlusion. To address this challenge, existing methods typically employ either reconstruction losses, which uniformly penalize pixel-wise errors, or scale-aware uncertainty losses, which reweight pixels according to estimated uncertainty. Ordinary errors gradually decrease during training, whereas extreme errors often persist, making it challenging to balance their contributions to overall reconstruction quality. This observation raises a fundamental question: how can we balance the contributions of ordinary and extreme errors during optimization? To address this issue, we leverage the Student's t distribution, which adaptively regulates error contributions through its scale and degrees of freedom parameters, providing a statistical basis for preserving useful learning signals from ordinary errors while suppressing the excessive influence of extreme errors. Accordingly, we derive a Student's t-based Uncertainty Loss through maximum likelihood estimation and introduce a statistical parameter distillation strategy that uses ground-truth intermediate frames to provide reference supervision for the scale and degrees of freedom predictions. Extensive experiments on multiple VFI benchmarks demonstrate that our method achieves state-of-the-art performance, while ablation studies validate the effectiveness of the proposed loss and statistical parameter distillation strategy in balancing the contributions of ordinary and extreme errors.</p></details>
+    </div>
+  </section>
+  <section id="compare">
+    <div class="wrap">
+      <p class="kicker"><span>3</span> Visual comparisons</p>
+      <h2>Inspect the interpolated frames</h2>
+      <div class="card comparison">
+        <div class="controls">
+          <div class="switch" id="scenes" role="group" aria-label="Scene">
+            <button aria-pressed="true" data-scene="truck">Traffic</button>
+            <button aria-pressed="false" data-scene="gull">Gull</button>
+            <button aria-pressed="false" data-scene="sail">Sailboat</button>
+            <button aria-pressed="false" data-scene="crowd">Crosswalk</button>
+            <button aria-pressed="false" data-scene="ramp">Skatepark</button>
+            <button aria-pressed="false" data-scene="rope">Rope</button>
+          </div>
+          <div class="options"><label for="baseline">Compare with</label>
+          <select id="baseline"><option value="rife">RIFE</option><option value="ema">EMA-VFI</option><option value="lc">LC-Mamba</option><option value="gt">Ground truth</option></select>
+          <button class="zoom btn" aria-pressed="false"><svg class="ic"><use href="#zoom"/></svg>2×</button></div>
+        </div>
+        <div class="viewer">
+          <div class="pane right"><img id="ours" loading="lazy" src="assets/scenes/truck-ours.png" alt="Our interpolated frame"></div>
+          <div class="pane left"><img id="other" loading="lazy" src="assets/scenes/truck-rife.png" alt="RIFE interpolation"></div>
+          <span class="label" id="left-label">RIFE</span><span class="label ours">Ours</span>
+          <span class="divider"><i>‹ ›</i></span>
+          <input id="wipe" type="range" min="0" max="100" step=".5" value="41" aria-label="Move comparison divider">
+        </div>
+      </div>
+      <details class="more"><summary>Figure 4 · Frames and error maps</summary>
+        <figure><button class="enlarge"><img loading="lazy" src="assets/figures/r4.png" alt="Figure 4. Sailboat and street frames with their pixel error maps for seven methods and the ground truth."></button></figure>
+      </details>
+    </div>
+  </section>
+  <section id="results" class="blue">
+    <div class="wrap">
+      <p class="kicker"><span>4</span> Benchmark results</p>
+      <h2>Highest PSNR in all 12 settings</h2>
+      <p class="lead">On SNU-FILM-L, the new loss improves PSNR over RIFE trained under the same protocol by 1.84 dB on Hard and 1.85 dB on Extreme. Select a column to sort the methods.</p>
+      <div class="controls">
+        <div class="switch" id="track" role="group" aria-label="Benchmark group"><button aria-pressed="true">Normal motion</button><button aria-pressed="false">Challenging motion</button></div>
+        <div class="switch" id="metric" role="group" aria-label="Quality metric"><button aria-pressed="true">PSNR (dB)</button><button aria-pressed="false">SSIM</button></div>
+      </div>
+      <div class="table-note"><span id="table-title" aria-live="polite"></span><span><strong>Best in column</strong> · Higher is better</span></div>
+      <div class="table-scroll card" role="region" aria-label="Benchmark results" tabindex="0">
+        <table id="scores"><thead></thead><tbody></tbody></table>
+      </div>
+      <p class="note">Blue bars show each score relative to the lowest and highest values in its column. Ranks follow the selected column.<br>∗ Published value &nbsp; · &nbsp; † Evaluated by the authors &nbsp; · &nbsp; RIFE (retrained) uses our training protocol. See <a href="files/paper.pdf#page=6" target="_blank" rel="noopener">Tables I and II</a> for standard deviations over ten runs.</p>
+      <details class="more"><summary>Temporal consistency and inference speed</summary>
+        <p>The method has the lowest median temporal optical flow error (tOF) on five of the six subsets. On SNU-FILM-L Hard and Extreme, median tOF falls by 21.0% and 22.4% relative to the best competing method.</p>
+        <figure><button class="enlarge"><img loading="lazy" src="assets/figures/tOF_boxplots.png" alt="Figure 6. Distributions of temporal optical flow error across six challenging-motion subsets."></button></figure>
+        <h3>Inference cost on an RTX 4090</h3>
+        <div class="table-scroll"><table><thead><tr><th>Resolution</th><th>RIFE time</th><th>Our time</th><th>Our FPS</th><th>Peak memory, both</th></tr></thead>
+        <tbody><tr><th>1080p</th><td>20.85 ms</td><td>22.19 ms</td><td>45.06</td><td>1.14 GiB</td></tr>
+        <tr><th>2K</th><td>19.60 ms</td><td>21.96 ms</td><td>45.53</td><td>1.21 GiB</td></tr>
+        <tr><th>4K</th><td>84.73 ms</td><td>82.92 ms</td><td>12.06</td><td>4.71 GiB</td></tr></tbody></table></div>
+        <p class="note">Table III. Batch size 1, no test-time augmentation. We kept both prediction heads for these measurements (10.10 M parameters). Removing them at inference leaves the 10.07 M RIFE backbone and produces the same frame.</p>
+      </details>
+    </div>
+  </section>
+  <section id="ablation">
+    <div class="wrap">
+      <p class="kicker"><span>5</span> Ablation study</p>
+      <h2>What changes when we train on both groups?</h2>
+      <p class="lead">The Extreme-only loss shows limited improvement as training continues. Across all six subsets, Extreme-only gives the lowest full-frame PSNR and SSIM. Balancing ordinary and extreme errors gives the highest scores on both metrics.</p>
+      <figure class="card" id="training-loss">
+        <button class="enlarge"><img loading="lazy" src="assets/figures/training-loss.png" width="2096" height="960" alt="Figure 7. Training loss over 1,000 iterations for Baseline, Ordinary-only, Extreme-only and Ours on six subsets. The Extreme-only loss shows limited reduction."></button>
+      </figure>
+      <figure class="card" id="ab-scores">
+        <button class="enlarge"><img loading="lazy" src="assets/figures/ablation-table.png" width="2096" height="516" alt="Table IV. Full-frame PSNR and SSIM for four training settings. Ours ranks first for both metrics on all six subsets of X-Test-L, SNU-FILM-L and Xiph-L."></button>
+      </figure>
+      <h3 class="ab-heading">Where does the improvement come from?</h3>
+      <p class="lead">In this example, training only on extreme errors gives the best score on those pixels. Balancing both groups improves full-frame PSNR by 3.16 dB over that model.</p>
+      <figure class="card"><button class="enlarge"><img loading="lazy" src="assets/figures/AB11.png" width="2120" height="915" alt="Figure 8. Ordinary-only, extreme-only and joint training yield 24.97, 23.95 and 27.11 dB full-frame PSNR on this example."></button>
+        <figcaption><b>Figure 8.</b> The yellow mask marks the 5% of pixels with extreme errors. Compared with training only on extreme errors, joint training increases PSNR by 5.66 dB for pixels with ordinary errors and decreases it by 0.41 dB for pixels with extreme errors.</figcaption></figure>
+      <details class="more"><summary>How much does each prediction head contribute?</summary>
+        <p>On SNU-FILM-L Extreme, supervising both heads improves PSNR by 0.493 dB over the Student’s <i>t</i> loss without distillation. These experiments use smaller, scene-disjoint training and test splits.</p>
+        <div class="table-scroll"><table><thead><tr><th>Loss</th><th>Supervised heads</th><th>Hard (dB)</th><th>Extreme (dB)</th></tr></thead>
+        <tbody><tr><th>Squared error</th><td>None</td><td>28.738</td><td>23.290</td></tr><tr><th>Gaussian</th><td>Scale</td><td>28.851</td><td>23.582</td></tr>
+        <tr><th>Student’s t</th><td>None</td><td>28.772</td><td>23.567</td></tr><tr><th>Student’s t</th><td>Scale</td><td>28.806</td><td>23.618</td></tr>
+        <tr><th>Student’s t</th><td>DoF</td><td>28.780</td><td>23.571</td></tr><tr class="highlight"><th>Student’s t</th><td>Scale + DoF</td><td>28.969</td><td>24.060</td></tr></tbody></table></div>
+        <p class="note">Table V. Each enabled statistical head receives supervision from its corresponding distillation loss.</p>
+      </details>
+    </div>
+  </section>
+  <section id="cite" class="blue">
+    <div class="wrap">
+      <p class="kicker">Cite</p><h2>Cite Student-t VFI</h2>
+      <div class="codebox">
+        <div class="code-head">BibTeX <button id="copy-bib" class="btn" aria-live="polite"><svg class="ic"><use href="#copy"/></svg><span>Copy</span></button></div>
+        <pre><code id="bib">@unpublished{yanStudentTInterpolation,
+  title  = {{Student's t} based Uncertainty Loss for Frame Interpolation},
+  author = {Yan, Zaoming and Lou, Chunling and Chen, Qizhou and
+            Zhang, Junkang and Fang, Faming and Yang, Bailin},
+  note   = {Manuscript}
+}</code></pre>
+      </div>
+      <div class="resources">
+        <a class="btn dark" href="files/citation.bib" download>Download .bib</a>
+        <a class="btn" href="files/paper.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#top"><img src="assets/icon.svg" alt="">Student<span>-t</span> <b>VFI</b></a>
+      <p>Student’s t based Uncertainty Loss for Frame Interpolation</p>
+      <p>Project page design inspired by <a href="https://seerray-lab.github.io/OmniStepBench/" target="_blank" rel="noopener">OmniStepBench</a>.</p>
+    </div>
+    <a class="btn" href="#top">Back to the surface ↑</a>
+  </div>
+</footer>
+<dialog id="figures" aria-label="Enlarged figure">
+  <div class="toolbar"><button id="minus" aria-label="Zoom out">−</button><output id="zoom-level">100%</output><button id="plus" aria-label="Zoom in">+</button><button id="close" aria-label="Close">×</button></div>
+  <div class="pan" tabindex="0"><img alt=""></div>
+</dialog>
+</body>
+</html>

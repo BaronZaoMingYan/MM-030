@@ -1,0 +1,20 @@
+<svg viewBox="0 0 536 96" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <title>Student-t VFI</title>
+  <defs>
+    <path id="letters" d="M49 24C41 13 16 14 16 30C16 48 53 38 53 59C53 78 20 80 12 66
+      M74 21V60Q74 75 88 72M65 36H88
+      M108 36V59C108 80 138 78 138 55V36M138 55V72
+      M190 15V72M190 53C190 28 155 28 155 54S190 79 190 53
+      M240 68C225 79 206 72 206 54C206 30 240 28 240 52L208 55
+      M256 36V72M256 52C256 31 288 28 288 50V72
+      M310 21V60Q310 75 324 72M302 36H324"/>
+    <path id="t" d="M342 50H356M380 17V58Q380 75 397 71M370 35H396"/>
+    <path id="vfi" d="M420 20L439 72H442L461 20M479 72V20H507M480 46H500M524 20V72"/>
+    <g id="all"><use href="#letters"/><use href="#t"/><use href="#vfi"/></g>
+  </defs>
+  <use href="#all" stroke="#19324d" stroke-width="21" transform="translate(0,5)"/>
+  <use href="#all" stroke="#fffdf7" stroke-width="22"/>
+  <use href="#letters" stroke="#183250" stroke-width="14.2"/>
+  <use href="#t" stroke="#f5a01a" stroke-width="14.6"/>
+  <use href="#vfi" stroke="#f46952" stroke-width="14.8"/>
+</svg>

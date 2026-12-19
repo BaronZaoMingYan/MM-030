@@ -1,0 +1,95 @@
+﻿1
+00:00:00,000 --> 00:00:02,000
+Which errors should guide training?
+
+2
+00:00:02,000 --> 00:00:04,800
+We use frames 384 and 400 to predict frame 392.
+
+3
+00:00:04,800 --> 00:00:09,000
+Subtract the true RGB values from the prediction.
+Color intensity shows the error magnitude.
+
+4
+00:00:09,000 --> 00:00:13,800
+Ordinary errors decrease in patch A. Extreme
+errors persist at the motion boundary in patch B.
+
+5
+00:00:13,800 --> 00:00:16,200
+How can we balance ordinary and extreme errors?
+
+6
+00:00:16,200 --> 00:00:19,800
+We measure the RGB error magnitude at each pixel
+in the same two patches.
+
+7
+00:00:19,800 --> 00:00:23,200
+Each dot is one pixel. The two medians are almost
+equal.
+
+8
+00:00:23,200 --> 00:00:26,400
+Patch B’s 95th percentile is about 7.7 times that
+of patch A. Its distribution has a longer tail.
+
+9
+00:00:26,400 --> 00:00:29,100
+How do the two distributions model extreme errors?
+
+10
+00:00:29,100 --> 00:00:32,400
+At the same scale, the Student’s t density falls
+more slowly in the tail.
+
+11
+00:00:32,400 --> 00:00:36,000
+The loss is the negative log density. Its slope
+gives the gradient magnitude.
+
+12
+00:00:36,000 --> 00:00:38,900
+The Gaussian gradient grows linearly with the
+error.
+
+13
+00:00:38,900 --> 00:00:42,000
+The Student’s t gradient falls past its peak,
+limiting the influence of extreme errors.
+
+14
+00:00:42,000 --> 00:00:46,800
+The teacher fits each patch. Scale θ describes the
+spread. A smaller ν gives a heavier tail.
+
+15
+00:00:46,800 --> 00:00:50,400
+Two heads learn to predict the teacher’s estimates
+from RIFE features.
+
+16
+00:00:50,400 --> 00:00:52,800
+At inference, only RIFE is needed.
+
+17
+00:00:52,800 --> 00:00:57,600
+Compare the skater’s raised arm in the two
+predictions and the ground truth.
+
+18
+00:00:57,600 --> 00:01:01,800
+Follow the skateboard and the edge of the ramp in
+the same frame.
+
+19
+00:01:01,800 --> 00:01:07,200
+Our method ranks first in PSNR in all 12 settings.
+The bars show gains over retrained RIFE on six of
+them.
+
+20
+00:01:07,200 --> 00:01:12,000
+Modeling the tail helps preserve the learning
+signal from ordinary errors.

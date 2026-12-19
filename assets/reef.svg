@@ -1,0 +1,17 @@
+<svg viewBox="0 0 1500 310" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" stroke="#203955" stroke-linecap="round" stroke-width="3" stroke-linejoin="round">
+<defs>
+ <g id="kelp">
+  <path fill="#499a75" d="M23 250C60 126 -19 78 18 12Q28-4 30 17C16 85 79 80 46 250Z"/>
+  <path fill="#6abb82" d="M28 260C19 181 79 172 64 98C56 66 79 82 79 113C83 165 44 227 49 262Z"/>
+  <path fill="#74bb78" d="M32 224C17 194 -19 198 -1 125Q6 110 9 129C9 181 26 145 42 204Z"/>
+  <path d="M25 56Q24 31 26 28M43 133Q43 119 40 112M70 117V109" fill="none" stroke="#b1dda0" stroke-width="4"/>
+ </g>
+ <g id="coral" fill="#f68570"><path d="M45 136L39 97Q10 90 9 60Q12 50 21 58Q24 75 40 76Q41 58 31 25C29 13 42 12 46 23L54 51Q67 46 69 29Q82 17 85 33Q85 53 57 69L60 90Q76 86 84 65Q94 57 97 70Q97 91 63 108L67 139Z"/><path d="M38 25L40 33M47 86V91" stroke="#fbc5a1" stroke-width="4"/></g>
+</defs>
+<use href="#kelp" transform="translate(-7 24)"/><use href="#coral" transform="translate(44 126) scale(.82)"/>
+<use href="#kelp" transform="translate(1510 6) scale(-1.22 1)"/><use href="#coral" transform="translate(1454 115) scale(-.85 .9)"/>
+<path d="M0 220Q35 191 66 212Q91 187 129 223L120 279H0ZM1282 223Q1380 154 1432 212Q1477 186 1500 217V241Z" fill="#93aabd"/>
+<path fill="#fae1a9" d="M-5 234Q132 180 330 221T724 213T1175 211Q1325 237 1505 205V322H-5Z"/>
+<path d="M0 271Q190 215 445 271T1000 259Q1240 209 1500 260V310H0Z" stroke="none" fill="#f1d298"/>
+<path d="M26 260l9-1M70 274h4M1439 272l9-1M1473 247h3M1393 297h4M127 293h3" stroke="#d29d65" stroke-width="5"/>
+</svg>
