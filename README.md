@@ -18,9 +18,9 @@
 ## 维护
 
 - 网站使用 Student-t VFI 作为页面简称，主文使用 `files/paper.pdf`。
-- 需要替换论文时，更新 `files/paper.pdf`。正式发表后同步更新 `files/citation.bib` 和 `index.html` 中的 `#bib` 文本，目前为手稿引用。代码、DOI 或预印本地址确认后，可在首页资源按钮中补充。
+- 需要替换论文时，更新 `files/paper.pdf`。首页 BibTeX 按钮直接下载 `files/citation.bib`，正式发表后请更新该文件，目前为手稿引用。代码、DOI 或预印本地址确认后，可在首页资源按钮中补充。
 - `benchmarks.js` 对应主文表 I 和表 II，每项保留 PSNR、SSIM 和来源标记。表格的浅蓝条表示数值在本列最小值和最大值之间的相对位置。绿色标示列最佳值。消融实验使用的训练和测试划分单独展示。
 - 消融实验一直接展示主文 PDF 的图 7 和表 IV，图片为 `assets/figures/training-loss.png` 和 `assets/figures/ablation-table.png`，点击可放大。两张图片分别链接到页面内的 `#training-loss` 和 `#ab-scores` 位置。
 - 对比图取自本地同一场景的插帧输出。车流、海鸥、帆船、人行横道、滑板场、绳索分别对应 `MulimgViewer` 里的 `0033`、`0027`、`0001`、`0145`、`0093` 和 `0194`。图片保留原始像素，拖动分界线和 2 倍放大均由浏览器完成。
 - Motivation 展示图 1 的训练现象并提出问题。Overview 内嵌视频和方法图，英文字幕和章节时间写在 `app.js` 与 `index.html` 中。视频分镜、局部误差统计与渲染说明见 [视频工程](intro-demo/README.md)。
-- 页面内部链接可直接使用 `#motivation`、`#overview`、`#film`、`#method`、`#compare`、`#results`、`#ablation` 或 `#cite`。
+- 页面内部链接可直接使用 `#motivation`、`#overview`、`#film`、`#method`、`#compare`、`#results` 或 `#ablation`。

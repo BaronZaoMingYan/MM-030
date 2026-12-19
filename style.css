@@ -7,7 +7,7 @@
   scroll-behavior:smooth; scroll-padding-top:67px;
 }
 * {box-sizing:border-box}
-body,figure,h1,h2,h3,p,ul,ol,pre {margin:0}
+body,figure,h1,h2,h3,p,ul,ol {margin:0}
 body {line-height:1.63;font-size:16px}
 a {color:inherit;text-underline-offset:3px}
 button,select,input {font:inherit;color:inherit;cursor:pointer}
@@ -27,7 +27,7 @@ h3 {font-size:21px;letter-spacing:-.035em}
 :focus-visible {outline:3px solid #007da0;outline-offset:4px}
 ::selection {background:#ffdd83;color:#102d49}
 header {position:sticky;top:0;z-index:20;background:rgba(255,249,237,.96);backdrop-filter:blur(10px);border-bottom:2px solid #18325021}
-.bar,nav,.brand,.resources,.btn,.utility,.utility>*,.controls,.options,.code-head,.toolbar,footer .wrap,.switch,.table-note {display:flex;align-items:center}
+.bar,nav,.brand,.resources,.btn,.utility,.utility>*,.controls,.options,.toolbar,footer .wrap,.switch,.table-note {display:flex;align-items:center}
 .bar {height:65px;justify-content:space-between;gap:28px}
 nav {gap:clamp(16px,2.05vw,32px);font-size:14px}
 nav a,.brand,.btn {text-decoration:none}
@@ -113,7 +113,7 @@ sup i {font-style:normal;color:#ae3929}
 .paused * {animation-play-state:paused!important}
 /* Paper sections */
 section {position:relative;padding:76px 0 94px}
-section:not(#cite):after {content:"";position:absolute;inset:auto 0 -1px;height:49px;background:url("assets/wave.svg") bottom center/100% 100% no-repeat;pointer-events:none}
+section:not(:last-of-type):after {content:"";position:absolute;inset:auto 0 -1px;height:49px;background:url("assets/wave.svg") bottom center/100% 100% no-repeat;pointer-events:none}
 section.blue:after {display:none}
 section.blue {background:linear-gradient(to bottom,var(--ocean) calc(100% - 50px),var(--paper) calc(100% - 50px))}
 section.blue:before {content:"";position:absolute;inset:auto 0 0;height:52px;transform:rotate(180deg);background:url("assets/wave.svg") bottom center/100% 100% no-repeat}
@@ -203,11 +203,6 @@ thead th {background:#e9f6fa;border-bottom:1px solid #9fb6c4!important;font-size
 tr.highlight>* {background:#fff1de;color:#8a3625;font-weight:750!important}
 tbody tr:hover>* {background:#fff6dc}
 .note a,.more a {color:#08658b;font-weight:650}
-.codebox {border-radius:23px;overflow:hidden;background:#193550;color:white;box-shadow:0 4px 0 #102337;margin-top:24px}
-.code-head {justify-content:space-between;padding:13px 22px;background:#102a44;color:#ccedf4;font-weight:600}
-.code-head button {color:var(--ink);padding:7px 16px;box-shadow:none}
-pre {padding:22px 28px 29px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font:15px/1.7 Consolas,"Courier New",monospace}
-#cite {padding-bottom:80px}
 footer {background:#193550;padding:45px 0;color:white}
 footer .wrap {justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer .brand span {color:#ffbf49}
@@ -301,7 +296,7 @@ body:has(dialog[open]) {overflow:hidden}
   .stats .ic {width:14px;height:14px;padding:4px;border-width:1.5px}
   .stats b {font-size:23px}
   .stats small {font-size:12px}
-  section,#cite {padding:48px 0 65px}
+  section {padding:48px 0 65px}
   .kicker {font-size:17px}
   .kicker span {width:28px;height:28px;font-size:15px}
   .question {padding-left:15px;margin-top:22px}
@@ -330,8 +325,6 @@ body:has(dialog[open]) {overflow:hidden}
   #scores small {min-width:21px}
   #scores td {min-width:90px}
   th,td,#scores thead button {padding:10px 7px}
-  pre {padding:15px;font-size:12px}
-  .code-head {padding:10px 14px}
   footer {padding:32px 0}
 }
 @media(max-width:375px){

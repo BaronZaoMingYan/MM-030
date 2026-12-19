@@ -302,25 +302,3 @@ if ('IntersectionObserver' in window) {
     wasVisible = entry.isIntersecting;
   }).observe(video);
 }
-
-// file:// and non-secure HTTP hosts may not expose the Clipboard API.
-let copyTimer;
-$('#copy-bib').addEventListener('click', async () => {
-  const label = $('#copy-bib span');
-  try {
-    await navigator.clipboard.writeText($('#bib').textContent);
-    label.textContent = 'Copied!';
-  } catch {
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents($('#bib'));
-    selection.removeAllRanges();
-    selection.addRange(range);
-    if (document.execCommand('copy')) {
-      selection.removeAllRanges();
-      label.textContent = 'Copied!';
-    } else label.textContent = 'Select & copy';
-  }
-  clearTimeout(copyTimer);
-  copyTimer = setTimeout(() => {label.textContent = 'Copy';}, 2400);
-});

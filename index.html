@@ -24,7 +24,6 @@
   <symbol id="curve" viewBox="0 0 24 24"><path d="M3 2v19h19M6 17Q10-3 14 8t7 5"/></symbol>
   <symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
   <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M8 10h4M10 8v4M15 15l6 6"/></symbol>
-  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
   <symbol id="sunfish" viewBox="0 0 56 32">
     <g stroke="#193451" stroke-linejoin="round" stroke-width="2.6" fill="#ffcf56">
       <path d="M13 16L2 6V26Z"/><ellipse cx="33" cy="16" rx="20" ry="12"/>
@@ -38,7 +37,7 @@
     <a href="#top" class="brand" aria-label="Student-t VFI home"><img src="assets/icon.svg" alt="">Student<span>-t</span> <b>VFI</b></a>
     <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="ic"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <nav id="nav" aria-label="Sections">
-      <a href="#motivation">Motivation</a><a href="#overview">Overview</a><a href="#compare">Visual comparisons</a><a href="#results">Results</a><a href="#ablation">Ablation</a><a href="#cite">Cite</a>
+      <a href="#motivation">Motivation</a><a href="#overview">Overview</a><a href="#compare">Visual comparisons</a><a href="#results">Results</a><a href="#ablation">Ablation</a>
       <a class="btn dark" href="files/paper.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#file"/></svg>Paper</a>
     </nav>
   </div>
@@ -75,7 +74,7 @@
             <div class="resources">
               <a class="btn dark" href="files/paper.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#file"/></svg>Paper</a>
               <a class="btn coral" href="https://drive.google.com/file/d/1swVJ4jAW1-WgLwHI-pd4sn9dKdKzskEl/view?usp=sharing" target="_blank" rel="noopener" aria-label="Public Results on Google Drive"><svg class="ic"><use href="#stack"/></svg>Public Results</a>
-              <a class="btn" href="#cite"><svg class="ic"><use href="#quote"/></svg>BibTeX</a>
+              <a class="btn" href="files/citation.bib" download><svg class="ic"><use href="#quote"/></svg>BibTeX</a>
             </div>
           </div>
           <div class="director">
@@ -229,24 +228,6 @@
         <tr><th>Student’s t</th><td>DoF</td><td>28.780</td><td>23.571</td></tr><tr class="highlight"><th>Student’s t</th><td>Scale + DoF</td><td>28.969</td><td>24.060</td></tr></tbody></table></div>
         <p class="note">Table V. Each enabled statistical head receives supervision from its corresponding distillation loss.</p>
       </details>
-    </div>
-  </section>
-  <section id="cite" class="blue">
-    <div class="wrap">
-      <p class="kicker">Cite</p><h2>Cite Student-t VFI</h2>
-      <div class="codebox">
-        <div class="code-head">BibTeX <button id="copy-bib" class="btn" aria-live="polite"><svg class="ic"><use href="#copy"/></svg><span>Copy</span></button></div>
-        <pre><code id="bib">@unpublished{yanStudentTInterpolation,
-  title  = {{Student's t} based Uncertainty Loss for Frame Interpolation},
-  author = {Yan, Zaoming and Lou, Chunling and Chen, Qizhou and
-            Zhang, Junkang and Fang, Faming and Yang, Bailin},
-  note   = {Manuscript}
-}</code></pre>
-      </div>
-      <div class="resources">
-        <a class="btn dark" href="files/citation.bib" download>Download .bib</a>
-        <a class="btn" href="files/paper.pdf" target="_blank" rel="noopener">Paper PDF</a>
-      </div>
     </div>
   </section>
 </main>
