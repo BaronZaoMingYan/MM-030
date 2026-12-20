@@ -381,14 +381,6 @@ body:has(dialog[open]) {overflow:hidden}
   #translation {min-height:5.8em;font-size:13px;padding:8px}
   #scenes {display:grid;grid-template-columns:repeat(3,1fr);border-radius:21px;gap:2px}
 }
-@media(max-width:430px){
-  .hero .resources {display:grid;grid-template-columns:auto 1fr auto;max-width:350px;gap:6px}
-  .hero .resources .btn {padding-inline:7px;gap:4px;white-space:nowrap}
-}
-@media(max-width:359px){
-  .hero .resources .btn {padding-inline:5px;font-size:12px}
-  .hero .resources .btn .ic {width:13px}
-}
 
 /* The two panels are rendered from the paper, including their captions. */
 #training-loss, #ab-scores {scroll-margin-top:18px}

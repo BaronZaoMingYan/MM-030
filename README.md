@@ -1,6 +1,6 @@
 # Student-t VFI 论文网站
 
-双击 `index.html` 即可在本地打开。所有页面内容、插图、视频和交互都从本地加载，无需安装依赖或启动服务器。首页的 Public Results 按钮会打开主文第一页给出的 Google Drive 结果文件，页脚的设计参考链接也会打开外部网站。
+双击 `index.html` 即可在本地打开。所有页面内容、插图、视频和交互都从本地加载，无需安装依赖或启动服务器。首页的 Ours Results on Google Drive 按钮打开插帧结果共享文件，顶部导航的 Paper 打开论文 PDF。
 
 ## 发布
 
@@ -18,7 +18,7 @@
 ## 维护
 
 - 网站使用 Student-t VFI 作为页面简称，主文使用 `files/paper.pdf`。
-- 需要替换论文时，更新 `files/paper.pdf`。首页 BibTeX 按钮直接下载 `files/citation.bib`，正式发表后请更新该文件，目前为手稿引用。代码、DOI 或预印本地址确认后，可在首页资源按钮中补充。
+- 需要替换论文时，更新 `files/paper.pdf`。手稿引用保存在 `files/citation.bib`。代码、DOI 或预印本地址确认后，可在首页资源按钮中补充。
 - `benchmarks.js` 对应主文表 I 和表 II，每项保留 PSNR、SSIM 和来源标记。表格的浅蓝条表示数值在本列最小值和最大值之间的相对位置。绿色标示列最佳值。消融实验使用的训练和测试划分单独展示。
 - 消融实验一直接展示主文 PDF 的图 7 和表 IV，图片为 `assets/figures/training-loss.png` 和 `assets/figures/ablation-table.png`，点击可放大。两张图片分别链接到页面内的 `#training-loss` 和 `#ab-scores` 位置。
 - 对比图取自本地同一场景的插帧输出。车流、海鸥、帆船、人行横道、滑板场、绳索分别对应 `MulimgViewer` 里的 `0033`、`0027`、`0001`、`0145`、`0093` 和 `0194`。图片保留原始像素，拖动分界线和 2 倍放大均由浏览器完成。
